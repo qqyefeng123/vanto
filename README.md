@@ -1,6 +1,6 @@
 # Vanto 万拓 · 官方发布站
 
-Vanto（万拓）——外贸人的专业管理平台。本仓库用于存放官方下载页、版本发布说明与客户端更新源 JSON，安装包通过 GitHub Releases 分发。
+Vanto（万拓）——外贸人的专业管理平台。本仓库用于存放官方下载页、版本发布说明与客户端更新源 JSON；安装包通过 GitHub Pages 直链分发，GitHub Releases 同步备份。
 
 - 官网 / 下载页：https://qqyefeng123.github.io/vanto/
 - 1.0.0 下载（Pages 直链）：https://qqyefeng123.github.io/vanto/downloads/Vanto-1.0.0-win.zip
