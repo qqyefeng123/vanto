@@ -262,6 +262,17 @@
     .app-body{grid-template-columns:76px 1fr;min-height:320px}
     .brand small{display:none}
   }
+
+    .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+    .price-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+    .price-card.featured{border-color:#93c5fd;box-shadow:0 12px 32px rgba(37,99,235,.12)}
+    .price-tag{font-size:30px;font-weight:800;color:#0f172a}.price-tag small{font-size:13px;font-weight:500;color:#64748b}
+    .price-card ul{margin:6px 0 0;padding-left:18px;color:#475569;font-size:14px;line-height:1.9}
+    .price-note{margin-top:14px;font-size:13px;color:#64748b;line-height:1.8}
+    .policy-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+    .policy-card{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+    .policy-card h4{margin:0 0 6px;font-size:15px}.policy-card p{margin:0;font-size:13px;line-height:1.8;color:#475569}
+    @media(max-width:760px){.price-grid,.policy-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -276,9 +287,10 @@
       <a href="#features">功能</a>
       <a href="#workflow">工作流</a>
       <a href="#download">下载</a>
+      <a href="#pricing">购买与售后</a>
       <a href="#faq">常见问题</a>
     </nav>
-    <a class="btn btn-primary btn-sm" href="downloads/Vanto-1.0.0-win.zip">下载 1.0.0</a>
+    <a class="btn btn-primary btn-sm" href="https://github.com/qqyefeng123/vanto/releases/download/v1.0.0/Vanto-1.0.0-win.zip">下载 1.0.0</a>
   </div>
 </header>
 
@@ -291,12 +303,12 @@
         <h1>把找客户、背调、开发信和跟进，<em>装进一个工作台</em></h1>
         <p class="lead">Vanto（万拓）面向外贸 SOHO、业务员和小微团队，把「找客户 → 背调 → 开发信定时发送 → 收件箱回信 → 报价 / 订单 / 跟进」串成一条线。数据保存在你自己的电脑上，授权离线校验。</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="downloads/Vanto-1.0.0-win.zip">下载 Windows 版 1.0.0</a>
+          <a class="btn btn-primary" href="https://github.com/qqyefeng123/vanto/releases/download/v1.0.0/Vanto-1.0.0-win.zip">下载 Windows 版 1.0.0</a>
           <a class="btn btn-ghost" href="#features">看看能做什么</a>
         </div>
         <ul class="facts">
           <li>Windows 10 / 11（64 位）</li>
-          <li>约 14.1 MB 便携包</li>
+          <li>约 167 MB 独立窗口包</li>
           <li>7 天全功能试用</li>
           <li>客户数据存本机</li>
         </ul>
@@ -439,22 +451,22 @@
       <div class="section-head">
         <div class="kicker">Download</div>
         <h2>下载 Vanto 1.0.0</h2>
-        <p>Windows 64 位免安装压缩包，解压即用，无需安装 Python 或数据库。</p>
+        <p>Windows 64 位免安装压缩包，Electron 独立窗口运行；解压即用，无需安装 Python、数据库或浏览器。</p>
       </div>
       <div class="download-card">
         <div class="dl-main">
           <div class="version-line">
             <span class="version">v1.0.0 正式版</span>
-            <span class="version-note">发布于 2026-12-28 · 约 14.1 MB</span>
+            <span class="version-note">发布于 2026-12-28 · 约 167 MB</span>
           </div>
           <h3>Vanto-1.0.0-win.zip</h3>
           <p>面向外贸 SOHO、业务员和小微团队的本地获客与客户管理客户端。首次使用可选择 7 天全功能试用。</p>
           <div class="dl-actions">
-            <a class="btn btn-primary" href="downloads/Vanto-1.0.0-win.zip">下载安装包</a>
-            <a class="btn btn-ghost" href="downloads/Vanto-1.0.0-win.zip.sha256">下载 SHA256 校验文件</a>
+            <a class="btn btn-primary" href="https://github.com/qqyefeng123/vanto/releases/download/v1.0.0/Vanto-1.0.0-win.zip">下载安装包</a>
+            <a class="btn btn-ghost" href="https://github.com/qqyefeng123/vanto/releases/download/v1.0.0/Vanto-1.0.0-win.zip.sha256">下载 SHA256 校验文件</a>
           </div>
           <div class="checksum">
-            <code id="shaText">47597459c3c07ae1d0e67d9e80daca556de2206fb356c9acdcb684920c80e60a</code>
+            <code id="shaText">c2f0471a5cc673aced4e2492bf6abdf2f43fdae8a33659f6a8f7a64a284d3507</code>
             <button class="copy-btn" type="button" id="copySha">复制</button>
           </div>
         </div>
@@ -462,12 +474,12 @@
           <h4>运行要求与说明</h4>
           <ul>
             <li>Windows 10 / 11（64 位）</li>
-            <li>推荐安装 Edge 或 Chrome</li>
-            <li>4GB 以上内存，300MB 以上磁盘空间</li>
+            <li>Electron 独立窗口，不依赖 Edge / Chrome</li>
+            <li>4GB 以上内存，600MB 以上磁盘空间</li>
             <li>邮件收发需自备支持 SMTP / IMAP 的邮箱</li>
             <li>7 天全功能试用，授权码离线激活</li>
           </ul>
-          <div class="hint">当前为便携压缩包，未做代码签名。Windows SmartScreen 首次运行可能提示，请选择「更多信息 → 仍要运行」。解压后运行 <b>Vanto.exe</b> 即可。</div>
+          <div class="hint">当前为便携压缩包，未做代码签名。Windows SmartScreen 首次运行可能提示，请选择「更多信息 → 仍要运行」。解压后运行 <b>Vanto.exe</b> 即可以独立窗口启动，不弹浏览器。</div>
         </div>
       </div>
       <div class="warmup-alert">
@@ -495,8 +507,9 @@
             <li><b>已有客户批量导入：</b>客户管理右上角「导入客户」，支持 Excel / CSV，自动识别字段、预览前 5 行、重复客户跳过。</li>
             <li><b>开发信定时班次：</b>按客户时区自动排班，每天凑满当日发送额度，班次行显示已发送 / 未发送。</li>
             <li><b>新发件邮箱预热保护：</b>默认开启（前 3 天 10 封/天，第 4–7 天 20 封/天，第 8 天自动解除），开发信页醒目标注状态与拦截原因，并可一键手动关闭/重新开启。</li>
-            <li><b>AI 指令统一入口：</b>豆包 CLI（默认）、WorkBuddy、模型 API、纯本地规则共用右上角入口，状态条随引擎切换显示对应状态。</li>
+            <li><b>AI 指令统一入口：</b>豆包 CLI（默认）、模型 API、纯本地规则共用右上角入口，状态条随引擎切换显示对应状态。</li>
             <li><b>离线授权升级：</b>VANTO- 授权码离线校验，兼容旧版授权不掉授权。</li>
+            <li><b>首次设置向导：</b>新增邮箱服务商下拉，自动填充 SMTP / IMAP，并处理浏览器自动回填旧凭据的问题。</li>
             <li><b>修复：</b>导入客户与新增客户抽屉点击后被自动关闭的问题。</li>
           </ul>
         </div>
@@ -505,13 +518,76 @@
           <div class="meta-list">
             <div class="meta-row"><span>版本号</span><b>1.0.0</b></div>
             <div class="meta-row"><span>发布日期</span><b>2026-12-28</b></div>
-            <div class="meta-row"><span>发行形态</span><b>Windows 64 位便携包</b></div>
+            <div class="meta-row"><span>发行形态</span><b>Windows 64 位便携包（Electron 独立窗口）</b></div>
             <div class="meta-row"><span>默认 AI 引擎</span><b>豆包 CLI</b></div>
             <div class="meta-row"><span>更新说明</span><b><a href="https://github.com/qqyefeng123/vanto/blob/main/releases/1.0.0.md" style="color:#1d4ed8">查看完整发布说明 →</a></b></div>
             <div class="meta-row"><span>更新源 JSON</span><b><a href="updates/1.0.0.json" style="color:#1d4ed8">updates/1.0.0.json</a></b></div>
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+
+  <!-- ===== Pricing / Purchase ===== -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Pricing</div>
+        <h2>价格、购买与售后</h2>
+        <p>先试用 7 天，确认能跑通再购买；当前采用人工发码，不自动扣费。</p>
+      </div>
+      <div class="price-grid">
+        <div class="price-card">
+          <h3>免费版</h3>
+          <div class="price-tag">¥0</div>
+          <ul>
+            <li>7 天全功能试用</li>
+            <li>试用到期后：每日最多 20 封开发信</li>
+            <li>最多 1 个发信邮箱</li>
+            <li>客户数据保存在本机</li>
+          </ul>
+        </div>
+        <div class="price-card featured">
+          <h3>Pro 年卡 <span style="font-size:12px;color:#2563eb">首发价</span></h3>
+          <div class="price-tag">¥399<small> / 年（原价 ¥699/年）</small></div>
+          <ul>
+            <li>每日最多 500 封开发信</li>
+            <li>最多 3 个发信邮箱</li>
+            <li>离线授权码，到期前持续可用</li>
+            <li>1.x 版本免费更新</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <h3>Pro 买断</h3>
+          <div class="price-tag">¥1299<small> 一次买断</small></div>
+          <ul>
+            <li>每日最多 500 封开发信</li>
+            <li>最多 3 个发信邮箱</li>
+            <li>离线授权码，长期使用</li>
+            <li>1.x 版本免费更新</li>
+          </ul>
+        </div>
+      </div>
+      <div class="policy-grid">
+        <div class="policy-card">
+          <h4>怎么购买</h4>
+          <p>当前为人工发码：通过抖音私信本账号，或在 <a href="https://github.com/qqyefeng123/vanto/issues" style="color:#1d4ed8">GitHub Issues</a> 留言「购买 Vanto」。确认版本后通过微信 / 支付宝转账，提供机器码后发放 <b>VANTO-</b> 授权码；付款前请先确认版本与价格。</p>
+        </div>
+        <div class="policy-card">
+          <h4>售后方式</h4>
+          <p>安装、邮箱 SMTP/IMAP 配置、AI 引擎接入、授权激活等问题，通过购买时联系我们的私信或 GitHub Issues 反馈；工作日一般 24 小时内回复。软件不承诺具体开发信回复率或成交结果。</p>
+        </div>
+        <div class="policy-card">
+          <h4>退款说明</h4>
+          <p>建议先使用 7 天全功能试用。授权码属于数字商品，激活后原则上不支持无理由退款；如因软件本身问题导致无法正常使用，购买后 7 天内可联系售后申请全额退款。</p>
+        </div>
+        <div class="policy-card">
+          <h4>更新说明</h4>
+          <p>1.x 版本免费更新。更新包在下载页与 GitHub Releases 发布，并同步提供 SHA256；更新时只覆盖程序文件，保留 <b>data</b> 目录，更新前建议先备份数据。客户端只提示新版本，不自动覆盖安装。</p>
+        </div>
+      </div>
+      <p class="price-note">说明：以上价格和售后条款为当前公开版默认方案；如后续调整，以本页面最新展示和购买时双方确认的内容为准。</p>
     </div>
   </section>
 
@@ -533,7 +609,7 @@
         </details>
         <details>
           <summary>必须要配 AI 才能用吗？</summary>
-          <p>不配也能用。发行包默认接入豆包 CLI，也可以在 AI 中枢切换 WorkBuddy、模型 API 或纯本地规则；纯本地模式可完成基础写信和流程管理。</p>
+          <p>不配也能用。发行包默认接入豆包 CLI，也可以在 AI 中枢切换模型 API 或纯本地规则；纯本地模式可完成基础写信和流程管理。</p>
         </details>
         <details>
           <summary>我已经有客户表格，能导进来吗？</summary>
