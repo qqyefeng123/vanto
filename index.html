@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanto 万拓 · 外贸人的专业管理平台</title>
+<meta name="description" content="Vanto（万拓）把找客户、背调、开发信定时排班、收件箱回信、报价订单和跟进放进一个本地客户端。Windows 1.0.0 官方下载，7 天全功能试用。">
+<link rel="icon" href="favicon.ico">
+<style>
+  :root{
+    --ink:#0b1324;
+    --ink-2:#18233a;
+    --muted:#5c6a82;
+    --muted-2:#8290a6;
+    --line:#e3e9f2;
+    --line-2:#edf1f7;
+    --bg:#f6f8fc;
+    --card:#ffffff;
+    --blue:#1d4ed8;
+    --blue-2:#3b82f6;
+    --blue-soft:#eaf1ff;
+    --navy:#0b1b3a;
+    --gold:#f2b84b;
+    --green:#0f9f6e;
+    --radius:18px;
+    --shadow:0 18px 50px rgba(15,35,80,.10);
+    --shadow-sm:0 6px 20px rgba(15,35,80,.07);
+    --max:1160px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(calc(100% - 40px),var(--max));margin:0 auto}
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,248,252,.86);
+    backdrop-filter:blur(16px);
+    border-bottom:1px solid rgba(227,233,242,.8);
+  }
+  .nav-inner{height:68px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:20px}
+  .mark{
+    width:34px;height:34px;border-radius:10px;
+    background:linear-gradient(145deg,#2563eb,#1d4ed8 55%,#173ea8);
+    color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px;
+    box-shadow:0 6px 14px rgba(29,78,216,.28);
+    position:relative;overflow:hidden;
+  }
+  .mark::after{
+    content:"";position:absolute;right:5px;top:5px;width:5px;height:5px;border-radius:50%;background:var(--gold);
+  }
+  .brand small{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.06em;margin-left:2px}
+  .nav-links{display:flex;align-items:center;gap:28px;font-size:14px;color:#3c4a61;font-weight:500}
+  .nav-links a:hover{color:var(--blue)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    height:42px;padding:0 18px;border-radius:10px;
+    font-size:14px;font-weight:700;white-space:nowrap;
+    border:1px solid transparent;cursor:pointer;
+    transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(29,78,216,.25)}
+  .btn-primary:hover{background:#173ea8}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink);box-shadow:var(--shadow-sm)}
+  .btn-ghost:hover{border-color:#cbd5e7}
+  .btn-sm{height:36px;padding:0 14px;font-size:13px}
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:78px 0 70px}
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(700px 420px at 12% 8%,rgba(59,130,246,.17),transparent 62%),
+      radial-gradient(650px 400px at 92% 22%,rgba(242,184,75,.14),transparent 60%),
+      linear-gradient(180deg,#f8faff 0%,rgba(246,248,252,0) 100%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;
+    background-image:linear-gradient(rgba(29,78,216,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(29,78,216,.05) 1px,transparent 1px);
+    background-size:44px 44px;
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,.6),transparent 78%);
+    -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.6),transparent 78%);
+  }
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.03fr .97fr;gap:54px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    color:#1a47b8;background:rgba(234,241,255,.86);border:1px solid #d4e2ff;
+    padding:7px 12px;border-radius:999px;
+  }
+  .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(242,184,75,.18)}
+  h1{
+    margin:20px 0 18px;
+    font-size:clamp(36px,4.5vw,56px);
+    line-height:1.14;letter-spacing:-.035em;font-weight:850;
+  }
+  h1 em{font-style:normal;color:var(--blue)}
+  .lead{font-size:17px;color:var(--muted);max-width:590px;margin:0 0 28px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+  .hero-actions .btn{height:50px;padding:0 22px;font-size:15px;border-radius:12px}
+  .facts{display:flex;flex-wrap:wrap;gap:8px 10px;padding:0;margin:0;list-style:none;color:#45536a;font-size:13px}
+  .facts li{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.72);border:1px solid var(--line);padding:5px 10px;border-radius:8px}
+  .facts li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--green)}
+  /* app mockup */
+  .mock-wrap{position:relative}
+  .mock-wrap::before{
+    content:"";position:absolute;inset:12% -8% -10% 8%;
+    background:linear-gradient(135deg,rgba(29,78,216,.22),rgba(242,184,75,.16));
+    filter:blur(36px);border-radius:40px;z-index:-1;
+  }
+  .app{
+    background:#0c1b38;border-radius:18px;padding:10px;
+    box-shadow:0 30px 70px rgba(8,20,48,.25);
+    border:1px solid rgba(255,255,255,.14);
+    transform:rotate(.5deg);
+  }
+  .app-screen{background:#f5f8fd;border-radius:11px;overflow:hidden;border:1px solid rgba(255,255,255,.3)}
+  .app-bar{display:flex;align-items:center;gap:8px;background:#fff;border-bottom:1px solid #e8edf5;padding:9px 12px}
+  .dots{display:flex;gap:5px}
+  .dots i{width:7px;height:7px;border-radius:50%;display:block;background:#d5deea}
+  .dots i:first-child{background:#f3b2a8}.dots i:nth-child(2){background:#f1d18c}.dots i:nth-child(3){background:#a8d9bb}
+  .app-title{font-size:9px;color:#76839a;margin-left:4px;font-weight:600;letter-spacing:.03em}
+  .app-body{display:grid;grid-template-columns:96px 1fr;min-height:356px}
+  .app-side{background:#0e2144;padding:12px 8px;color:#aebbd3}
+  .side-logo{display:flex;align-items:center;gap:5px;color:#fff;font-size:10px;font-weight:800;padding:3px 6px 12px}
+  .side-logo span{width:17px;height:17px;border-radius:5px;background:#2f65e8;display:grid;place-items:center;font-size:9px}
+  .side-item{font-size:8px;padding:6px 7px;border-radius:5px;margin-bottom:3px;display:flex;align-items:center;gap:5px}
+  .side-item::before{content:"";width:4px;height:4px;border-radius:1px;background:currentColor;opacity:.55}
+  .side-item.on{background:#1e3f83;color:#fff}
+  .app-main{padding:14px;background:#f5f8fd}
+  .main-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .main-head b{font-size:10px;color:#17243b}
+  .pill{font-size:7px;background:#e7f7ef;color:#0b8c5e;padding:3px 6px;border-radius:99px;font-weight:700}
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:9px}
+  .stat{background:#fff;border:1px solid #e8edf5;border-radius:7px;padding:8px}
+  .stat small{font-size:7px;color:#8290a6;display:block}
+  .stat b{font-size:13px;color:#13213a;display:block;line-height:1.35}
+  .stat span{font-size:7px;color:#0d9b69;font-weight:600}
+  .flow{display:flex;align-items:center;gap:4px;background:#fff;border:1px solid #e8edf5;border-radius:8px;padding:8px;margin-bottom:9px;overflow:hidden}
+  .flow i{font-style:normal;font-size:7px;background:#eef4ff;color:#2150b8;padding:3px 5px;border-radius:4px;white-space:nowrap;font-weight:700}
+  .flow u{text-decoration:none;color:#a6b2c5;font-size:8px}
+  .shift{background:#fff;border:1px solid #e8edf5;border-radius:8px;padding:9px 10px}
+  .shift-title{display:flex;justify-content:space-between;font-size:8px;color:#4e5d76;font-weight:700;margin-bottom:7px}
+  .shift-title span{color:#2150b8;font-weight:600}
+  .shift-row{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #f0f3f8;padding:6px 0;font-size:7.5px;color:#4f5d75}
+  .shift-row:first-of-type{border-top:0}
+  .shift-row b{font-weight:700;color:#1b2940;font-size:8px}
+  .tag{font-size:6.8px;padding:2px 5px;border-radius:99px;background:#eef4ff;color:#2251b9;font-weight:700}
+  .tag.gold{background:#fff6e4;color:#9b6810}
+  .mock-note{text-align:center;color:var(--muted-2);font-size:11px;margin-top:10px}
+  /* ---------- Sections ---------- */
+  section{padding:74px 0}
+  .section-head{max-width:700px;margin-bottom:34px}
+  .kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+  h2{font-size:clamp(27px,3vw,38px);line-height:1.2;letter-spacing:-.03em;margin:0 0 12px;font-weight:820}
+  .section-head p{margin:0;color:var(--muted);font-size:15.5px}
+  .features{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .feature{
+    background:#fbfcfe;border:1px solid var(--line);border-radius:16px;padding:24px 22px;
+    transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+  }
+  .feature:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm);border-color:#d2dcef}
+  .ico{
+    width:40px;height:40px;border-radius:11px;display:grid;place-items:center;margin-bottom:14px;
+    background:var(--blue-soft);color:var(--blue);font-size:18px;font-weight:800;
+  }
+  .ico.gold{background:#fff5df;color:#a36a0f}
+  .ico.green{background:#e7f8f0;color:#0c8f61}
+  .feature h3{font-size:17px;margin:0 0 7px;letter-spacing:-.01em}
+  .feature p{margin:0;color:var(--muted);font-size:14px}
+  .workflow-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px;position:relative}
+  .step-no{font-size:12px;font-weight:800;color:var(--blue);letter-spacing:.08em;margin-bottom:12px}
+  .step h3{font-size:16px;margin:0 0 6px}
+  .step p{margin:0;color:var(--muted);font-size:13.5px}
+  .step::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:#b3c1d8;font-weight:700;z-index:1;background:var(--bg);padding:0 3px}
+  .step:last-child::after{display:none}
+  .ai-band{margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(120deg,#0c1f45,#15366b);color:#fff;border-radius:16px;padding:22px 26px}
+  .ai-band b{font-size:16px}
+  .ai-band p{margin:3px 0 0;color:#c7d5ee;font-size:13px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .chip{font-size:12px;color:#e7efff;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.16);padding:5px 10px;border-radius:99px;white-space:nowrap}
+  /* download */
+  .download{background:linear-gradient(180deg,#eef4ff 0%,#f6f8fc 100%);border-top:1px solid #e1e9f7}
+  .download-card{
+    background:#fff;border:1px solid #d9e5fa;border-radius:22px;box-shadow:var(--shadow);
+    display:grid;grid-template-columns:1.05fr .95fr;overflow:hidden;
+  }
+  .dl-main{padding:34px}
+  .version-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .version{font-size:13px;font-weight:800;color:#1a47b8;background:var(--blue-soft);border:1px solid #d4e2ff;padding:4px 10px;border-radius:99px}
+  .version-note{font-size:12.5px;color:var(--muted)}
+  .dl-main h3{font-size:26px;margin:0 0 8px;letter-spacing:-.025em}
+  .dl-main p{margin:0 0 20px;color:var(--muted);font-size:14.5px}
+  .dl-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .dl-actions .btn{height:48px;padding:0 20px;border-radius:12px}
+  .checksum{display:flex;align-items:center;gap:10px;background:#f7f9fd;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+  .checksum code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:#334155;word-break:break-all;flex:1}
+  .copy-btn{border:1px solid #d5deec;background:#fff;color:#40506a;font-size:11px;font-weight:700;border-radius:7px;padding:5px 9px;cursor:pointer;white-space:nowrap}
+  .copy-btn:hover{border-color:#aebed8}
+  .dl-side{background:#0c1f45;color:#fff;padding:30px 28px;display:flex;flex-direction:column;justify-content:center}
+  .dl-side h4{margin:0 0 12px;font-size:14px;letter-spacing:.02em;color:#bfd0ee;font-weight:700}
+  .dl-side ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:13.5px;color:#e7efff}
+  .dl-side li{display:flex;gap:8px}
+  .dl-side li::before{content:"✓";color:#75d9b5;font-weight:800}
+  .hint{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);color:#aebfe0;font-size:12px;line-height:1.7}
+  /* release notes */
+  .notes-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+  .note-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:25px}
+  .note-card h3{margin:0 0 12px;font-size:17px}
+  .note-card ul{margin:0;padding-left:19px;color:var(--muted);font-size:14px;display:grid;gap:7px}
+  .meta-list{display:grid;gap:10px;font-size:14px}
+  .meta-row{display:flex;justify-content:space-between;gap:16px;padding-bottom:10px;border-bottom:1px solid var(--line-2)}
+  .meta-row:last-child{border-bottom:0;padding-bottom:0}
+  .meta-row span{color:var(--muted)}
+  .meta-row b{font-weight:650;text-align:right}
+  .faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 20px}
+  summary{cursor:pointer;list-style:none;font-weight:700;font-size:15px;padding:17px 0;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--blue);font-size:20px;font-weight:500;line-height:1}
+  details[open] summary::after{content:"−"}
+  details p{margin:0 0 16px;color:var(--muted);font-size:14px}
+  footer{background:#0a1730;color:#8fa1c0;padding:34px 0;font-size:13px}
+  .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .footer-brand{display:flex;align-items:center;gap:9px;color:#fff;font-weight:750;font-size:15px}
+  .footer-links{display:flex;gap:20px;flex-wrap:wrap}
+  .footer-links a:hover{color:#fff}
+  .footer-note{width:100%;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:#6f83a5}
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;gap:42px}
+    .mock-wrap{max-width:640px}
+    .feature-grid{grid-template-columns:repeat(2,1fr)}
+    .workflow-grid{grid-template-columns:repeat(2,1fr)}
+    .step::after{display:none}
+    .download-card,.notes-grid{grid-template-columns:1fr}
+    .nav-links{display:none}
+  }
+  @media (max-width:640px){
+    .wrap{width:min(calc(100% - 28px),var(--max))}
+    .hero{padding:48px 0 50px}
+    section{padding:54px 0}
+    .feature-grid,.workflow-grid,.faq-grid{grid-template-columns:1fr}
+    .ai-band{flex-direction:column;align-items:flex-start}
+    .chips{justify-content:flex-start}
+    .dl-main,.dl-side{padding:24px 20px}
+    .app-body{grid-template-columns:76px 1fr;min-height:320px}
+    .brand small{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="Vanto 万拓 首页">
+      <span class="mark">V</span>
+      <span>Vanto</span><small>万拓</small>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#features">功能</a>
+      <a href="#workflow">工作流</a>
+      <a href="#download">下载</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="https://github.com/qqyefeng123/vanto/releases/download/v1.0.0/Vanto-1.0.0-win.zip">下载 1.0.0</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><i></i>外贸人的专业管理平台</span>
+        <h1>把找客户、背调、开发信和跟进，<em>装进一个工作台</em></h1>
+        <p class="lead">Vanto（万拓）面向外贸 SOHO、业务员和小微团队，把「找客户 → 背调 → 开发信定时发送 → 收件箱回信 → 报价 / 订单 / 跟进」串成一条线。数据保存在你自己的电脑上，授权离线校验。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/qqyefeng123/vanto/releases/download/v1.0.0/Vanto-1.0.0-win.zip">下载 Windows 版 1.0.0</a>
+          <a class="btn btn-ghost" href="#features">看看能做什么</a>
+        </div>
+        <ul class="facts">
+          <li>Windows 10 / 11（64 位）</li>
+          <li>约 14.1 MB 便携包</li>
+          <li>7 天全功能试用</li>
+          <li>客户数据存本机</li>
+        </ul>
+      </div>
+
+      <div class="mock-wrap">
+        <div class="app" aria-label="Vanto 界面示意">
+          <div class="app-screen">
+            <div class="app-bar">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="app-title">Vanto · 客户总览</span>
+            </div>
+            <div class="app-body">
+              <aside class="app-side">
+                <div class="side-logo"><span>V</span>Vanto</div>
+                <div class="side-item">工作台总览</div>
+                <div class="side-item on">客户总览</div>
+                <div class="side-item">客户挖掘</div>
+                <div class="side-item">开发信</div>
+                <div class="side-item">收件箱</div>
+                <div class="side-item">报价 / 订单</div>
+                <div class="side-item">AI 中枢</div>
+              </aside>
+              <div class="app-main">
+                <div class="main-head"><b>今天该跟进谁，一目了然</b><span class="pill">本地运行</span></div>
+                <div class="stat-row">
+                  <div class="stat"><small>线索池</small><b>待背调</b><span>自动分流</span></div>
+                  <div class="stat"><small>今日班次</small><b>按时区</b><span>自动排班</span></div>
+                  <div class="stat"><small>收件箱</small><b>待回信</b><span>一键草稿</span></div>
+                </div>
+                <div class="flow">
+                  <i>挖掘</i><u>→</u><i>背调</i><u>→</u><i>开发信</i><u>→</u><i>收件箱</i><u>→</u><i>报价</i>
+                </div>
+                <div class="shift">
+                  <div class="shift-title">开发信 · 今日定时班次 <span>时区自动排班</span></div>
+                  <div class="shift-row"><div><b>欧洲区</b> · 09:00</div><span class="tag">已排班</span></div>
+                  <div class="shift-row"><div><b>北美区</b> · 21:30</div><span class="tag">已排班</span></div>
+                  <div class="shift-row"><div><b>东南亚</b> · 10:30</div><span class="tag gold">待发送</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mock-note">界面功能示意 · 以客户端实际版本为准</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Features ===== -->
+  <section class="features" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Core capabilities</div>
+        <h2>不是又一个 CRM，是能帮你把客户找回来、写出去的工作台</h2>
+        <p>传统 CRM 等客户来了再录入；Vanto 从挖客户、做背调、写开发信开始，就把整条外贸获客链路接起来。</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature">
+          <div class="ico">找</div>
+          <h3>客户挖掘与线索池</h3>
+          <p>按国家、地区、时区找客户，汇总邮箱、WhatsApp 和官网信息；邮件与 WhatsApp 都核实不可触达的线索自动进入排除池。</p>
+        </article>
+        <article class="feature">
+          <div class="ico gold">调</div>
+          <h3>可执行的客户背调</h3>
+          <p>结合官网原文与目标国家公开工商、信用、司法信息，输出业务员直接能用的背调档案和切入角度，证据可追溯。</p>
+        </article>
+        <article class="feature">
+          <div class="ico green">信</div>
+          <h3>开发信定时班次</h3>
+          <p>按客户所在时区自动排班，每天凑满当日发送额度；一客一稿，原版与中文翻译同时存档，班次行直接显示已发送 / 未发送。</p>
+        </article>
+        <article class="feature">
+          <div class="ico">收</div>
+          <h3>收件箱与回信</h3>
+          <p>自动收信，回信统一归档；回复待办、待验证、退订等状态清晰分流，一键生成贴合客户来信的回信草稿。</p>
+        </article>
+        <article class="feature">
+          <div class="ico gold">单</div>
+          <h3>报价、订单与跟进</h3>
+          <p>寄样、报价、收汇提醒、今日行动和客户 360 视图集中管理，客户跟到哪一步不再靠记忆。</p>
+        </article>
+        <article class="feature">
+          <div class="ico green">私</div>
+          <h3>本地数据 + 离线授权</h3>
+          <p>客户资料保存在你自己的电脑里，不经过第三方服务器；注册码离线校验；支持导入已有 Excel / CSV 客户表。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Workflow ===== -->
+  <section id="workflow">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Workflow</div>
+        <h2>从找到客户，到收到回款，一条线跑完</h2>
+        <p>少切换十几个浏览器标签和 Excel，把时间留给判断客户和谈单。</p>
+      </div>
+      <div class="workflow-grid">
+        <article class="step">
+          <div class="step-no">STEP 01</div>
+          <h3>导入或挖掘客户</h3>
+          <p>已有客户表用 Excel / CSV 一键导入；没有客户就从线索池按国家、地区和时区挖掘。</p>
+        </article>
+        <article class="step">
+          <div class="step-no">STEP 02</div>
+          <h3>先背调，再决定发不发</h3>
+          <p>看官网、公开工商与信用信息，判断客户值不值得发、从哪个切入点发。</p>
+        </article>
+        <article class="step">
+          <div class="step-no">STEP 03</div>
+          <h3>按时区自动排班发信</h3>
+          <p>一客一稿生成开发信，按客户所在时区分班次发送，当日额度自动凑满。</p>
+        </article>
+        <article class="step">
+          <div class="step-no">STEP 04</div>
+          <h3>回信、报价、成交跟进</h3>
+          <p>回信自动进收件箱，报价、寄样、订单、收款提醒串成一条跟进线，不漏客户。</p>
+        </article>
+      </div>
+      <div class="ai-band">
+        <div>
+          <b>AI 中枢：按自己的条件选引擎</b>
+          <p>同一个「AI 指令」入口，实际执行引擎以 AI 中枢当前选择为准，随时切换。</p>
+        </div>
+        <div class="chips">
+          <span class="chip">豆包 CLI（默认）</span>
+          <span class="chip">WorkBuddy AI 指令</span>
+          <span class="chip">模型 API</span>
+          <span class="chip">纯本地规则</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Download ===== -->
+  <section class="download" id="download">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Download</div>
+        <h2>下载 Vanto 1.0.0</h2>
+        <p>Windows 64 位免安装压缩包，解压即用，无需安装 Python 或数据库。</p>
+      </div>
+      <div class="download-card">
+        <div class="dl-main">
+          <div class="version-line">
+            <span class="version">v1.0.0 正式版</span>
+            <span class="version-note">发布于 2026-12-28 · 约 14.1 MB</span>
+          </div>
+          <h3>Vanto-1.0.0-win.zip</h3>
+          <p>面向外贸 SOHO、业务员和小微团队的本地获客与客户管理客户端。首次使用可选择 7 天全功能试用。</p>
+          <div class="dl-actions">
+            <a class="btn btn-primary" href="https://github.com/qqyefeng123/vanto/releases/download/v1.0.0/Vanto-1.0.0-win.zip">下载安装包</a>
+            <a class="btn btn-ghost" href="https://github.com/qqyefeng123/vanto/releases/download/v1.0.0/Vanto-1.0.0-win.zip.sha256">下载 SHA256 校验文件</a>
+          </div>
+          <div class="checksum">
+            <code id="shaText">8ad414243f00d8db5643eebfbcad016239689c20518334e31113cf729b682dae</code>
+            <button class="copy-btn" type="button" id="copySha">复制</button>
+          </div>
+        </div>
+        <div class="dl-side">
+          <h4>运行要求与说明</h4>
+          <ul>
+            <li>Windows 10 / 11（64 位）</li>
+            <li>推荐安装 Edge 或 Chrome</li>
+            <li>4GB 以上内存，300MB 以上磁盘空间</li>
+            <li>邮件收发需自备支持 SMTP / IMAP 的邮箱</li>
+            <li>7 天全功能试用，授权码离线激活</li>
+          </ul>
+          <div class="hint">当前为便携压缩包，未做代码签名。Windows SmartScreen 首次运行可能提示，请选择「更多信息 → 仍要运行」。解压后运行 <b>Vanto.exe</b> 即可。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Release notes ===== -->
+  <section id="release-notes">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Release notes</div>
+        <h2>1.0.0 版本重点</h2>
+        <p>正式启用 Vanto（万拓）品牌，补齐客户导入、AI 指令统一入口和离线授权。</p>
+      </div>
+      <div class="notes-grid">
+        <div class="note-card">
+          <h3>这一版带来什么</h3>
+          <ul>
+            <li><b>品牌定稿：</b>Vanto 万拓品牌、Logo、图标、窗口标题与 Vanto.exe。</li>
+            <li><b>已有客户批量导入：</b>客户管理右上角「导入客户」，支持 Excel / CSV，自动识别字段、预览前 5 行、重复客户跳过。</li>
+            <li><b>开发信定时班次：</b>按客户时区自动排班，每天凑满当日发送额度，班次行显示已发送 / 未发送。</li>
+            <li><b>AI 指令统一入口：</b>豆包 CLI（默认）、WorkBuddy、模型 API、纯本地规则共用右上角入口，状态条随引擎切换显示对应状态。</li>
+            <li><b>离线授权升级：</b>VANTO- 授权码离线校验，兼容旧版授权不掉授权。</li>
+            <li><b>修复：</b>导入客户与新增客户抽屉点击后被自动关闭的问题。</li>
+          </ul>
+        </div>
+        <div class="note-card">
+          <h3>版本信息</h3>
+          <div class="meta-list">
+            <div class="meta-row"><span>版本号</span><b>1.0.0</b></div>
+            <div class="meta-row"><span>发布日期</span><b>2026-12-28</b></div>
+            <div class="meta-row"><span>发行形态</span><b>Windows 64 位便携包</b></div>
+            <div class="meta-row"><span>默认 AI 引擎</span><b>豆包 CLI</b></div>
+            <div class="meta-row"><span>更新说明</span><b><a href="https://github.com/qqyefeng123/vanto/blob/main/releases/1.0.0.md" style="color:#1d4ed8">查看完整发布说明 →</a></b></div>
+            <div class="meta-row"><span>更新源 JSON</span><b><a href="updates/1.0.0.json" style="color:#1d4ed8">updates/1.0.0.json</a></b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq" style="padding-top:20px">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">FAQ</div>
+        <h2>常见问题</h2>
+      </div>
+      <div class="faq-grid">
+        <details open>
+          <summary>Vanto 是什么？</summary>
+          <p>Vanto（万拓）是给外贸 SOHO、业务员和小微团队用的本地客户端，把客户挖掘、背调、开发信、定时发送、收件箱回信、报价订单和跟进放在一个工作台里。</p>
+        </details>
+        <details>
+          <summary>我的客户数据存在哪里？</summary>
+          <p>全部保存在你电脑上的 Vanto 数据目录里，不上传到我们的服务器；你可以随时备份或迁移 data 目录。</p>
+        </details>
+        <details>
+          <summary>必须要配 AI 才能用吗？</summary>
+          <p>不配也能用。发行包默认接入豆包 CLI，也可以在 AI 中枢切换 WorkBuddy、模型 API 或纯本地规则；纯本地模式可完成基础写信和流程管理。</p>
+        </details>
+        <details>
+          <summary>我已经有客户表格，能导进来吗？</summary>
+          <p>可以。在「客户管理 → 导入客户」选择 .xlsx（Excel / WPS）或 .csv 文件，系统会自动识别公司名、邮箱、国家、城市、官网、WhatsApp、备注等字段，重复客户会跳过。</p>
+        </details>
+        <details>
+          <summary>怎么试用和激活？</summary>
+          <p>首次打开客户端可选择 7 天全功能试用。试用结束后，在「系统设置 → 授权与激活」粘贴授权码即可离线激活，激活码包含到期日和版本等级。</p>
+        </details>
+        <details>
+          <summary>更新会覆盖我自己的数据吗？</summary>
+          <p>不会。更新时解压覆盖程序文件即可，data 目录保留不动；客户端读取更新源后只做提示，不会自动覆盖安装。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand"><span class="mark" style="width:28px;height:28px;font-size:15px;border-radius:8px">V</span>Vanto 万拓</div>
+      <div class="footer-links">
+        <a href="https://github.com/qqyefeng123/vanto/releases">GitHub Releases</a>
+        <a href="updates/1.0.0.json">更新源 JSON</a>
+        <a href="https://github.com/qqyefeng123/vanto/blob/main/releases/1.0.0.md">发布说明</a>
+      </div>
+      <div class="footer-note">© 2026 Vanto 万拓 · 外贸人的专业管理平台 · 安装包托管于 GitHub Releases</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var btn = document.getElementById('copySha');
+    var sha = document.getElementById('shaText');
+    if(!btn || !sha) return;
+    btn.addEventListener('click', function(){
+      var text = sha.textContent.trim();
+      var done = function(){ btn.textContent = '已复制'; setTimeout(function(){ btn.textContent = '复制'; }, 1600); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, function(){ fallback(text, done); });
+      } else { fallback(text, done); }
+    });
+    function fallback(text, done){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e) {}
+      document.body.removeChild(ta);
+    }
+  })();
+</script>
+</body>
+</html>
