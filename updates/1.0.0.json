@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "notes": "Vanto 万拓 1.0.0 正式版：外贸人的专业管理平台，Electron 独立窗口版（不依赖 Edge/Chrome），支持客户批量导入（Excel/CSV）、客户挖掘、背调、开发信定时排班、收件箱回信、报价订单和离线授权；AI 中枢默认豆包 CLI（跑完即删对话），公开版仅保留豆包 CLI / 模型 API / 纯本地三种模式，隐藏 WorkBuddy 与内部接管入口；首次设置向导已禁用浏览器自动填充并自动清空历史回填凭据，第 2 步新增邮箱服务商选择与常见邮箱 SMTP 对照表，自动填好 SMTP/端口/IMAP；新增新发件邮箱预热保护（前 3 天 10 封/天、第 4–7 天 20 封/天、第 8 天解除）；新增 Electron 启动/异常日志（data/electron.log、data/electron-crash.log）；修复「配置豆包CLI.bat」Windows 换行兼容（CRLF+GBK）。解压覆盖程序文件即可，data 目录保留不动；报价模块增强：成本价/对外售价可逐行编辑、毛利与毛利率实时换算、按目标毛利率反推对外售价、编辑报价自动升版、报价模板支持上传 HTML/Word(.docx) 自动识别并设为唯一打印版式、打印改用内置隐藏打印页修复「弹窗被拦截」；首次设置向导支持常见邮箱 SMTP 自动对照。",
+  "notes": "Vanto 万拓 1.0.0 正式版：外贸人的专业管理平台，Electron 独立窗口版（不依赖 Edge/Chrome），支持客户批量导入（Excel/CSV）、客户挖掘、背调、开发信定时排班、收件箱回信、报价订单和离线授权；AI 中枢默认豆包 CLI（跑完即删对话），公开版仅保留豆包 CLI / 模型 API / 纯本地三种模式，隐藏 WorkBuddy 与内部接管入口；首次设置向导已禁用浏览器自动填充并自动清空历史回填凭据，第 2 步新增邮箱服务商选择与常见邮箱 SMTP 对照表，自动填好 SMTP/端口/IMAP；新增新发件邮箱预热保护（前 3 天 10 封/天、第 4–7 天 20 封/天、第 8 天解除）；新增 Electron 启动/异常日志（data/electron.log、data/electron-crash.log）；修复「配置豆包CLI.bat」Windows 换行兼容（CRLF+GBK）。解压覆盖程序文件即可，data 目录保留不动；报价模块增强：成本价/对外售价可逐行编辑、毛利与毛利率实时换算、按目标毛利率反推对外售价、编辑报价自动升版、报价模板支持上传 HTML/Word(.docx)/PDF/JPG/PNG 自动识别并设为唯一打印版式；拦截原因只显示真实拦截并改为轻量红字，无拦截时隐藏、打印改用内置隐藏打印页修复「弹窗被拦截」；首次设置向导支持常见邮箱 SMTP 自动对照。",
   "url": "https://github.com/qqyefeng123/vanto/releases/download/v1.0.0/Vanto-1.0.0-win.zip",
-  "sha256": "698e7afdbc2c1cc44de95a39ca175f92fca31270d4d804963cf32c9a971eea02"
+  "sha256": "21b26fb6f397957ca83e19d9b7ac80093b01bfe32edca6d5f0032d7a3ab13301"
 }
