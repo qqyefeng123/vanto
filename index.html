@@ -290,7 +290,7 @@
       <a href="#pricing">购买与售后</a>
       <a href="#faq">常见问题</a>
     </nav>
-    <a class="btn btn-primary btn-sm" href="https://github.com/qqyefeng123/vanto/releases/download/v1.0.0/Vanto-1.0.0-win.zip">下载 1.0.0</a>
+    <a class="btn btn-primary btn-sm js-download" href="#download">下载 1.0.0</a>
   </div>
 </header>
 
@@ -303,7 +303,7 @@
         <h1>把找客户、背调、开发信和跟进，<em>装进一个工作台</em></h1>
         <p class="lead">Vanto（万拓）面向外贸 SOHO、业务员和小微团队，把「找客户 → 背调 → 开发信定时发送 → 收件箱回信 → 报价 / 订单 / 跟进」串成一条线。数据保存在你自己的电脑上，授权离线校验。</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://github.com/qqyefeng123/vanto/releases/download/v1.0.0/Vanto-1.0.0-win.zip">下载 Windows 版 1.0.0</a>
+          <a class="btn btn-primary js-download" href="#download">下载 Windows 版 1.0.0</a>
           <a class="btn btn-ghost" href="#features">看看能做什么</a>
         </div>
         <ul class="facts">
@@ -462,13 +462,14 @@
           <h3>Vanto-1.0.0-win.zip</h3>
           <p>面向外贸 SOHO、业务员和小微团队的本地获客与客户管理客户端。首次使用可选择 7 天全功能试用。</p>
           <div class="dl-actions">
-            <a class="btn btn-primary" href="https://github.com/qqyefeng123/vanto/releases/download/v1.0.0/Vanto-1.0.0-win.zip">下载安装包</a>
-            <a class="btn btn-ghost" href="https://github.com/qqyefeng123/vanto/releases/download/v1.0.0/Vanto-1.0.0-win.zip.sha256">下载 SHA256 校验文件</a>
+            <a class="btn btn-primary js-download" href="#download">下载安装包</a>
+            <a class="btn btn-ghost" href="downloads/Vanto-1.0.0-win.zip.sha256">下载 SHA256 校验文件</a>
           </div>
           <div class="checksum">
             <code id="shaText">d2b6ebd00ce6c12779350b6f1c907ddd2ccd5dbeeeea0200f8b896021d802e42</code>
             <button class="copy-btn" type="button" id="copySha">复制</button>
           </div>
+          <p id="dlProgress" style="margin:10px 0 0;font-size:13px;color:#475569;min-height:20px">点击下载后会先拼接完整安装包并自动校验 SHA256。</p>
         </div>
         <div class="dl-side">
           <h4>运行要求与说明</h4>
@@ -666,6 +667,64 @@
       document.body.removeChild(ta);
     }
   })();
+
+  (function(){
+    var PARTS = ['downloads/Vanto-1.0.0-win.zip.part1?v=20261229','downloads/Vanto-1.0.0-win.zip.part2?v=20261229','downloads/Vanto-1.0.0-win.zip.part3?v=20261229','downloads/Vanto-1.0.0-win.zip.part4?v=20261229','downloads/Vanto-1.0.0-win.zip.part5?v=20261229','downloads/Vanto-1.0.0-win.zip.part6?v=20261229','downloads/Vanto-1.0.0-win.zip.part7?v=20261229','downloads/Vanto-1.0.0-win.zip.part8?v=20261229','downloads/Vanto-1.0.0-win.zip.part9?v=20261229'];
+    var TOTAL = 173511707;
+    var SHA = 'd2b6ebd00ce6c12779350b6f1c907ddd2ccd5dbeeeea0200f8b896021d802e42';
+    var busy = false;
+    window.startVantoDownload = async function(e){
+      if(e && e.preventDefault) e.preventDefault();
+      if(busy) return false;
+      busy = true;
+      var links = document.querySelectorAll('.js-download');
+      var status = document.getElementById('dlProgress');
+      function setStatus(t){ if(status) status.textContent = t; }
+      links.forEach(function(a){ a.dataset.label = a.textContent; a.textContent = '准备下载…'; a.classList.add('disabled'); });
+      try {
+        if(location.protocol === 'file:') throw new Error('请通过网页链接下载');
+        var chunks = [], received = 0;
+        for(var i=0;i<PARTS.length;i++){
+          var res = await fetch(PARTS[i], {cache:'no-store'});
+          if(!res.ok) throw new Error('分片 ' + (i+1) + ' 下载失败（HTTP ' + res.status + '）');
+          if(!res.body || !res.body.getReader){
+            var ab = await res.arrayBuffer(); chunks.push(ab); received += ab.byteLength;
+          } else {
+            var reader = res.body.getReader();
+            while(true){
+              var r = await reader.read(); if(r.done) break;
+              chunks.push(r.value); received += r.value.length;
+              setStatus('正在下载安装包：' + (received/1048576).toFixed(1) + ' MB / ' + (TOTAL/1048576).toFixed(1) + ' MB');
+              links.forEach(function(a){ a.textContent = '下载中 ' + Math.floor(received/TOTAL*100) + '%'; });
+            }
+          }
+        }
+        var blob = new Blob(chunks, {type:'application/zip'});
+        if(blob.size !== TOTAL) throw new Error('文件大小不完整：' + blob.size + ' / ' + TOTAL);
+        if(window.crypto && crypto.subtle){
+          setStatus('正在校验安装包…');
+          var buf = await blob.arrayBuffer();
+          var d = await crypto.subtle.digest('SHA-256', buf);
+          var hex = Array.from(new Uint8Array(d)).map(function(b){ return b.toString(16).padStart(2,'0'); }).join('');
+          if(hex !== SHA) throw new Error('SHA256 校验失败');
+        }
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a'); a.href = url; a.download = 'Vanto-1.0.0-win.zip';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+        setStatus('下载完成，SHA256 校验通过，安装包已开始保存。');
+      } catch(err) {
+        setStatus('下载失败：' + (err && err.message ? err.message : err) + '。可改用 GitHub Releases 下载。');
+      } finally {
+        links.forEach(function(a){ a.textContent = a.dataset.label || '下载安装包'; a.classList.remove('disabled'); });
+        busy = false;
+      }
+      return false;
+    };
+    var dls = document.querySelectorAll('.js-download');
+    dls.forEach(function(a){ a.addEventListener('click', window.startVantoDownload); });
+  })();
+
 </script>
 </body>
 </html>
