@@ -670,6 +670,7 @@
 
   (function(){
     var PARTS = ['downloads/Vanto-1.0.0-win.zip.part1?v=20261229','downloads/Vanto-1.0.0-win.zip.part2?v=20261229','downloads/Vanto-1.0.0-win.zip.part3?v=20261229','downloads/Vanto-1.0.0-win.zip.part4?v=20261229','downloads/Vanto-1.0.0-win.zip.part5?v=20261229','downloads/Vanto-1.0.0-win.zip.part6?v=20261229','downloads/Vanto-1.0.0-win.zip.part7?v=20261229','downloads/Vanto-1.0.0-win.zip.part8?v=20261229','downloads/Vanto-1.0.0-win.zip.part9?v=20261229'];
+    var COMMIT = '01d2f9023c0788c8f37355f46b17cf44f71bff4a';
     var TOTAL = 173511707;
     var SHA = 'd2b6ebd00ce6c12779350b6f1c907ddd2ccd5dbeeeea0200f8b896021d802e42';
     var busy = false;
@@ -685,8 +686,17 @@
         if(location.protocol === 'file:') throw new Error('请通过网页链接下载');
         var chunks = [], received = 0;
         for(var i=0;i<PARTS.length;i++){
-          var res = await fetch(PARTS[i], {cache:'no-store'});
-          if(!res.ok) throw new Error('分片 ' + (i+1) + ' 下载失败（HTTP ' + res.status + '）');
+          var rel = PARTS[i].split('?')[0];
+          var candidates = ['https://cdn.jsdelivr.net/gh/qqyefeng123/vanto@' + COMMIT + '/' + rel, PARTS[i]];
+          var res = null, lastErr = null;
+          for(var ci=0; ci<candidates.length; ci++){
+            try {
+              var rr = await fetch(candidates[ci], {cache:'no-store'});
+              if(rr.ok){ res = rr; break; }
+              lastErr = new Error('HTTP ' + rr.status);
+            } catch(err) { lastErr = err; }
+          }
+          if(!res) throw new Error('分片 ' + (i+1) + ' 下载失败（' + (lastErr && lastErr.message ? lastErr.message : '网络错误') + '）');
           if(!res.body || !res.body.getReader){
             var ab = await res.arrayBuffer(); chunks.push(ab); received += ab.byteLength;
           } else {
