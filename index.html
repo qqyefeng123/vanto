@@ -687,7 +687,9 @@
         var chunks = [], received = 0;
         for(var i=0;i<PARTS.length;i++){
           var rel = PARTS[i].split('?')[0];
-          var candidates = ['https://cdn.jsdelivr.net/gh/qqyefeng123/vanto@' + COMMIT + '/' + rel, PARTS[i]];
+          var CDN_HOSTS = ['testingcf.jsdelivr.net', 'gcore.jsdelivr.net', 'cdn.jsdelivr.net'];
+          var candidates = CDN_HOSTS.map(function(h){ return 'https://' + h + '/gh/qqyefeng123/vanto@' + COMMIT + '/' + rel; });
+          candidates.push(PARTS[i]);
           var res = null, lastErr = null;
           for(var ci=0; ci<candidates.length; ci++){
             try {
