@@ -450,7 +450,7 @@
       <div class="section-head">
         <div class="kicker">Download</div>
         <h2>下载 Vanto 1.0.0</h2>
-        <p>Windows 64 位免安装压缩包，Electron 独立窗口运行；解压即用，无需安装 Python、数据库或浏览器。</p>
+        <p>Windows 64 位免安装压缩包，独立窗口运行（内置运行环境）；解压即用，无需安装 Python、数据库或浏览器。</p>
       </div>
       <div class="download-card">
         <div class="dl-main">
@@ -465,7 +465,7 @@
             <a class="btn btn-ghost" href="downloads/Vanto-1.0.0-win.zip.sha256">下载 SHA256 校验文件</a>
           </div>
           <div class="checksum">
-            <code id="shaText">7c78d2c2036d1d14aa5cf37bb21c9b3f725ce7e0cee36ee8796dfdad262e8e28</code>
+            <code id="shaText">200795e84852c8fb184118c709b1c594efa86f06ecc2896ca9bd17515e87d603</code>
             <button class="copy-btn" type="button" id="copySha">复制</button>
           </div>
           <p id="dlProgress" style="margin:10px 0 0;font-size:13px;color:#475569;min-height:20px">点击下载后会先拼接完整安装包并自动校验 SHA256。</p>
@@ -474,7 +474,7 @@
           <h4>运行要求与说明</h4>
           <ul>
             <li>Windows 10 / 11（64 位）</li>
-            <li>Electron 独立窗口，不依赖 Edge / Chrome</li>
+            <li>独立窗口运行，不依赖 Edge / Chrome</li>
             <li>4GB 以上内存，1.5GB 以上磁盘空间</li>
             <li>邮件收发需自备支持 SMTP / IMAP 的邮箱</li>
             <li>7 天全功能试用，授权码离线激活</li>
@@ -518,7 +518,7 @@
           <div class="meta-list">
             <div class="meta-row"><span>版本号</span><b>1.0.0</b></div>
             <div class="meta-row"><span>发布日期</span><b>2026-12-28</b></div>
-            <div class="meta-row"><span>发行形态</span><b>Windows 64 位便携包（Electron 独立窗口）</b></div>
+            <div class="meta-row"><span>发行形态</span><b>Windows 64 位便携包（独立窗口程序）</b></div>
             <div class="meta-row"><span>默认 AI 引擎</span><b>豆包 CLI</b></div>
             <div class="meta-row"><span>更新说明</span><b><a href="https://github.com/qqyefeng123/vanto/blob/main/releases/1.0.0.md" style="color:#1d4ed8">查看完整发布说明 →</a></b></div>
             <div class="meta-row"><span>更新源 JSON</span><b><a href="updates/1.0.0.json" style="color:#1d4ed8">updates/1.0.0.json</a></b></div>
@@ -668,10 +668,10 @@
   })();
 
   (function(){
-    var PARTS = ['downloads/Vanto-1.0.0-win.zip.part1?v=20261231a','downloads/Vanto-1.0.0-win.zip.part2?v=20261231a','downloads/Vanto-1.0.0-win.zip.part3?v=20261231a','downloads/Vanto-1.0.0-win.zip.part4?v=20261231a','downloads/Vanto-1.0.0-win.zip.part5?v=20261231a','downloads/Vanto-1.0.0-win.zip.part6?v=20261231a','downloads/Vanto-1.0.0-win.zip.part7?v=20261231a','downloads/Vanto-1.0.0-win.zip.part8?v=20261231a','downloads/Vanto-1.0.0-win.zip.part9?v=20261231a'];
-    var COMMIT = '8acc02cacd48d3aa903bd82667f981eada63f82e';
-    var TOTAL = 175951877;
-    var SHA = 'db692160985fdc9fa050bc022a7f507e860e74a6c2ca188714fd5f7eabdd2a1d';
+    var PARTS = ['downloads/Vanto-1.0.0-win.zip.part1?v=20261231b','downloads/Vanto-1.0.0-win.zip.part2?v=20261231b','downloads/Vanto-1.0.0-win.zip.part3?v=20261231b','downloads/Vanto-1.0.0-win.zip.part4?v=20261231b','downloads/Vanto-1.0.0-win.zip.part5?v=20261231b','downloads/Vanto-1.0.0-win.zip.part6?v=20261231b','downloads/Vanto-1.0.0-win.zip.part7?v=20261231b','downloads/Vanto-1.0.0-win.zip.part8?v=20261231b','downloads/Vanto-1.0.0-win.zip.part9?v=20261231b'];
+    var COMMIT = '3cc3c13ef34fbefb8522c621393bac51b628001e';
+    var TOTAL = 175952368;
+    var SHA = '200795e84852c8fb184118c709b1c594efa86f06ecc2896ca9bd17515e87d603';
     var busy = false;
     window.startVantoDownload = async function(e){
       if(e && e.preventDefault) e.preventDefault();
