@@ -465,7 +465,7 @@
             <a class="btn btn-ghost" href="downloads/Vanto-1.0.0-win.zip.sha256">下载 SHA256 校验文件</a>
           </div>
           <div class="checksum">
-            <code id="shaText">200795e84852c8fb184118c709b1c594efa86f06ecc2896ca9bd17515e87d603</code>
+            <code id="shaText">9efc9b4702912727db8521e2eee3bac0701adeb069ceeb70e8802ef9d652bfde</code>
             <button class="copy-btn" type="button" id="copySha">复制</button>
           </div>
           <p id="dlProgress" style="margin:10px 0 0;font-size:13px;color:#475569;min-height:20px">点击下载后会先拼接完整安装包并自动校验 SHA256。</p>
@@ -508,7 +508,7 @@
             <li><b>开发信定时班次：</b>按客户时区自动排班，每天凑满当日发送额度，班次行显示已发送 / 未发送。</li>
             <li><b>新发件邮箱预热保护：</b>默认开启（前 3 天 10 封/天，第 4–7 天 20 封/天，第 8 天自动解除），开发信页醒目标注状态与拦截原因，并可一键手动关闭/重新开启。</li>
             <li><b>AI 指令统一入口：</b>豆包 CLI（默认）、模型 API、纯本地规则共用右上角入口，状态条随引擎切换显示对应状态。</li>
-            <li><b>离线授权升级：</b>VANTO- 授权码离线校验，兼容旧版授权不掉授权。</li>
+            <li><b>离线授权升级：</b>新版 VANTO2 授权码（格式 VANTO2.到期日.等级.机器码.签名）离线校验；旧版激活码已停用，购买后统一发放新版 VANTO2 授权码。</li>
             <li><b>首次设置向导：</b>新增邮箱服务商下拉，自动填充 SMTP / IMAP，并处理浏览器自动回填旧凭据的问题。</li>
             <li><b>修复：</b>导入客户与新增客户抽屉点击后被自动关闭的问题。</li>
           </ul>
@@ -572,7 +572,7 @@
       <div class="policy-grid">
         <div class="policy-card">
           <h4>怎么购买</h4>
-          <p>当前为人工发码：通过抖音私信本账号，或在 <a href="https://github.com/qqyefeng123/vanto/issues" style="color:#1d4ed8">GitHub Issues</a> 留言「购买 Vanto」。确认版本后通过微信 / 支付宝转账，提供机器码后发放 <b>VANTO-</b> 授权码；付款前请先确认版本与价格。</p>
+          <p>当前为人工发码：通过抖音私信本账号，或在 <a href="https://github.com/qqyefeng123/vanto/issues" style="color:#1d4ed8">GitHub Issues</a> 留言「购买 Vanto」。确认版本后通过微信 / 支付宝转账，提供机器码后发放 <b>新版 VANTO2 授权码</b>（格式以 VANTO2. 开头）；付款前请先确认版本与价格。</p>
         </div>
         <div class="policy-card">
           <h4>售后方式</h4>
@@ -617,7 +617,7 @@
         </details>
         <details>
           <summary>怎么试用和激活？</summary>
-          <p>首次打开客户端可选择 7 天全功能试用。试用结束后，在「系统设置 → 授权与激活」粘贴授权码即可离线激活，激活码包含到期日和版本等级。</p>
+          <p>首次打开客户端可选择 7 天全功能试用。试用结束后，在「系统设置 → 授权与激活」粘贴新版 <b>VANTO2 授权码</b>即可离线激活，授权码以 VANTO2. 开头并包含到期日和版本等级。</p>
         </details>
         <details>
           <summary>更新会覆盖我自己的数据吗？</summary>
@@ -668,10 +668,10 @@
   })();
 
   (function(){
-    var PARTS = ['downloads/Vanto-1.0.0-win.zip.part1?v=20261231b','downloads/Vanto-1.0.0-win.zip.part2?v=20261231b','downloads/Vanto-1.0.0-win.zip.part3?v=20261231b','downloads/Vanto-1.0.0-win.zip.part4?v=20261231b','downloads/Vanto-1.0.0-win.zip.part5?v=20261231b','downloads/Vanto-1.0.0-win.zip.part6?v=20261231b','downloads/Vanto-1.0.0-win.zip.part7?v=20261231b','downloads/Vanto-1.0.0-win.zip.part8?v=20261231b','downloads/Vanto-1.0.0-win.zip.part9?v=20261231b'];
-    var COMMIT = '3cc3c13ef34fbefb8522c621393bac51b628001e';
-    var TOTAL = 175952368;
-    var SHA = '200795e84852c8fb184118c709b1c594efa86f06ecc2896ca9bd17515e87d603';
+    var PARTS = ['downloads/Vanto-1.0.0-win.zip.part1?v=20261231c','downloads/Vanto-1.0.0-win.zip.part2?v=20261231c','downloads/Vanto-1.0.0-win.zip.part3?v=20261231c','downloads/Vanto-1.0.0-win.zip.part4?v=20261231c','downloads/Vanto-1.0.0-win.zip.part5?v=20261231c','downloads/Vanto-1.0.0-win.zip.part6?v=20261231c','downloads/Vanto-1.0.0-win.zip.part7?v=20261231c','downloads/Vanto-1.0.0-win.zip.part8?v=20261231c','downloads/Vanto-1.0.0-win.zip.part9?v=20261231c'];
+    var COMMIT = '81f8cbc9e215feb1398f435cffd56521f4290e75';
+    var TOTAL = 175953008;
+    var SHA = '9efc9b4702912727db8521e2eee3bac0701adeb069ceeb70e8802ef9d652bfde';
     var busy = false;
     window.startVantoDownload = async function(e){
       if(e && e.preventDefault) e.preventDefault();
